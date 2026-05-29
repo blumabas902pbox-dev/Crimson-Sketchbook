@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxury Crimson Studio: Master Pro Edition</title>
+    <style>
+        :root {
+            --gold-accent: #dfb76c;
+            --gold-hover: #f3d9a2;
+            --velvet-dark: #3a0202;
+            --velvet-light: #800a0a;
+            --panel-bg: rgba(28, 3, 3, 0.8);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: #f5eedc;
+            box-sizing: border-box;
+            position: relative;
+            overflow-x: hidden;
+            background-color: var(--velvet-dark);
+            background-image: 
+                radial-gradient(circle at 50% 30%, var(--velvet-light) 0%, var(--velvet-dark) 75%),
+                repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.015) 0px, rgba(255, 255, 255, 0.015) 1px, transparent 1px, transparent 3px),
+                repeating-linear-gradient(-45deg, rgba(0, 0, 0, 0.15) 0px, rgba(0, 0, 0, 0.15) 1px, transparent 1px, transparent 3px),
+                radial-gradient(rgba(255,255,255,0.02) 1px, transparent 0);
+            background-size: 100% 100%, 4px 4px, 5px 5px, 6px 6px;
+            box-shadow: inset 0 0 150px rgba(0,0,0,0.9);
+        }
+
+        header {
+            width: 100%;
+            max-width: 1000px;
+            background: var(--panel-bg);
+            border: 1px solid rgba(223, 183, 108, 0.25);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            text-align: center;
+        }
+
+        #student-info {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            border-bottom: 1px solid rgba(223, 183, 108, 0.2);
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+        }
+
+        #student-info p {
+            margin: 5px 15px;
+            color: var(--gold-accent);
+            letter-spacing: 0.5px;
+        }
+
+        h1 {
+            margin: 5px 0 5px 0;
+            font-size: 2.4rem;
+            font-weight: 300;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            color: #ffffff;
+            text-shadow: 0 2px 12px rgba(223, 183, 108, 0.4);
+        }
+
+        .workspace {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 25px;
+            width: 100%;
+            max-width: 1000px;
+        }
+
+        @media (max-width: 850px) {
+            .workspace { grid-template-columns: 1fr; }
+        }
+
+        .control-panel {
+            background: var(--panel-bg);
+            border: 1px solid rgba(223, 183, 108, 0.2);
+            border-radius: 16px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+            height: fit-content;
+        }
+
+        .control-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--gold-accent);
+            font-weight: 600;
+        }
+
+        input[type="color"] {
+            -webkit-appearance: none;
+            border: none;
+            width: 100%;
+            height: 38px;
+            border-radius: 8px;
+            cursor: pointer;
+            background: transparent;
+        }
+
+        input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
+        input[type="color"]::-webkit-color-swatch {
+            border: 2px solid var(--gold-accent);
+            border-radius: 8px;
+        }
+
+        input[type="range"] {
+            -webkit-appearance: none;
+            width: 100%;
+            background: rgba(255,255,255,0.1);
+            height: 6px;
+            border-radius: 3px;
+            outline: none;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: var(--gold-accent);
+            cursor: pointer;
+        }
+
+        select {
+            background: rgba(45, 6, 6, 0.95);
+            border: 1px solid var(--gold-accent);
+            color: #fff;
+            padding: 10px;
+            border-radius: 8px;
+            outline: none;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .canvas-container {
+            position: relative;
+            background: #ffffff;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.6), 0 0 0 8px rgba(223, 183, 108, 0.15);
+            touch-action: none;
+            aspect-ratio: 4 / 3;
+        }
+
+        canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            cursor: crosshair;
+        }
+
+        .btn-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .btn-full { grid-column: span 2; }
+
+        button {
+            background: transparent;
+            border: 1px solid var(--gold-accent);
+            color: var(--gold-accent);
+            padding: 10px 14px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        button:hover:not(:disabled) {
+            background: var(--gold-accent);
+            color: var(--velvet-dark);
+            box-shadow: 0 0 12px rgba(223, 183, 108, 0.4);
+        }
+
+        button:disabled {
+            border-color: rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.15);
+            cursor: not-allowed;
+        }
+
+        button.danger:hover {
+            background: #c0392b;
+            border-color: #c0392b;
+            color: white;
+            box-shadow: 0 0 12px rgba(192, 57, 43, 0.5);
+        }
+
+        .gallery-section {
+            width: 100%;
+            max-width: 1000px;
+            margin-top: 35px;
+            background: var(--panel-bg);
+            border: 1px solid rgba(223, 183, 108, 0.2);
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .gallery-section h2 {
+            margin-top: 0;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--gold-accent);
+            border-bottom: 1px solid rgba(223, 183, 108, 0.2);
+            padding-bottom: 10px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 16px;
+            margin-top: 15px;
+        }
+
+        .gallery-item {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 10px;
+            padding: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-4px);
+            border-color: var(--gold-accent);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            aspect-ratio: 4/3;
+            object-fit: cover;
+            border-radius: 6px;
+            background: white;
+        }
+
+        .gallery-actions {
+            display: flex;
+            gap: 4px;
+        }
+
+        .gallery-actions button {
+            flex: 1;
+            padding: 6px;
+            font-size: 0.7rem;
+        }
+
+        .empty-message {
+            grid-column: 1 / -1;
+            text-align: center;
+            color: rgba(255,255,255,0.3);
+            padding: 40px 0;
+            font-style: italic;
+        }
+    </style>
+</head>
+    <header>
+        <section id="student-info">
+            <p><strong>Developed by:</strong> Bryan Jay M. Lumabas</p>
+            <p><strong>Course & Section:</strong> [PF2] BSIT2D</p>
+        </section>
+        <h1>Crimson Studio Master Pro</h1>
+    </header>
+
+    <main class="workspace">
+        <section class="control-panel">
+            <div class="control-group" id="colorGroup">
+                <label for="brushColor">Main Pigment Color</label>
+                <input type="color" id="brushColor" value="#1a252f">
+            </div>
+
+            <div class="control-group">
+                <label for="brushStyle">Pen & Core Effect Engine</label>
+                <select id="brushStyle">
+                    <option value="smooth">✒️ Classic Smooth Ink</option>
+                    <option value="calligraphy">🖋️ Calligraphy Chisel</option>
+                    <option value="sketchy">🎨 Multi-Line Sketcher</option>
+                    <option value="rainbow">🌈 Chroma Rainbow Ribbon</option>
+                    <option value="neon">⚡ Electric Neon Glow</option>
+                    <option value="watercolor">💧 Watercolor Blend Wash</option>
+                    <option value="spray">💨 Precision Airbrush Spray</option>
+                    <option value="velvet">📜 Suede Carving Tool</option>
+                </select>
+            </div>
+
+            <div class="control-group">
+                <label for="brushSize">Nib Dimensions (<span id="sizeVal">6</span>px)</label>
+                <input type="range" id="brushSize" min="1" max="80" value="6">
+            </div>
+
+            <div class="control-group" id="opacityGroup">
+                <label for="brushOpacity">Flow Opacity (<span id="opacityVal">100</span>%)</label>
+                <input type="range" id="brushOpacity" min="1" max="100" value="100">
+            </div>
+
+            <hr style="border: 0; border-top: 1px solid rgba(223, 183, 108, 0.15); width: 100; margin: 5px 0;">
+
+            <div class="btn-grid">
+                <button id="undoBtn" title="Undo Layout Element">↩ Undo</button>
+                <button id="redoBtn" title="Redo Layout Element">↪ Redo</button>
+                <button id="clearBtn" class="danger btn-full">Wipe Canvas</button>
+                <button id="saveBtn" class="btn-full" style="background: rgba(223, 183, 108, 0.12);">✨ Push to Gallery</button>
+            </div>
+        </section>
+
+        <section class="canvas-container">
+            <canvas id="sketchCanvas" width="800" height="600"></canvas>
+        </section>
+    </main>
+
+    <section class="gallery-section">
+        <h2>Your Vaulted Digital Portfolio Canvas</h2>
+        <div class="gallery-grid" id="galleryGrid">
+            </div>
+    </section>
+
+    <script>
+        (function() {
+            const canvas = document.getElementById('sketchCanvas');
+            const ctx = canvas.getContext('2d');
+            
+            const colorPicker = document.getElementById('brushColor');
+            const sizeSlider = document.getElementById('brushSize');
+            const sizeVal = document.getElementById('sizeVal');
+            const opacitySlider = document.getElementById('brushOpacity');
+            const opacityVal = document.getElementById('opacityVal');
+            const brushStyle = document.getElementById('brushStyle');
+            const colorGroup = document.getElementById('colorGroup');
+            const opacityGroup = document.getElementById('opacityGroup');
+            
+            const undoBtn = document.getElementById('undoBtn');
+            const redoBtn = document.getElementById('redoBtn');
+            const clearBtn = document.getElementById('clearBtn');
+            const saveBtn = document.getElementById('saveBtn');
+            const galleryGrid = document.getElementById('galleryGrid');
+
+            let isDrawing = false;
+            let lastX = 0, lastY = 0;
+            let points = [];
+            let rainbowHue = 0;
+            let historyStack = [];
+            let redoStack = [];
+            const MAX_HISTORY = 30;
+
+            function init() {
+                ctx.lineCap = 'round';
+                ctx.lineJoin = 'round';
+                clearCanvas();
+                saveState(); // Capture baseline
+                loadGallery();
+                updateUIControls();
+            }
+
+            function clearCanvas() {
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+            }
+
+            function saveState() {
+                if (historyStack.length >= MAX_HISTORY) historyStack.shift();
+                historyStack.push(canvas.toDataURL());
+                redoStack = []; 
+                toggleTimelineButtons();
+            }
+
+            function undo() {
+                if (historyStack.length > 1) {
+                    redoStack.push(historyStack.pop());
+                    restoreTimelineState(historyStack[historyStack.length - 1]);
+                }
+            }
+
+            function redo() {
+                if (redoStack.length > 0) {
+                    const state = redoStack.pop();
+                    historyStack.push(state);
+                    restoreTimelineState(state);
+                }
+            }
+
+            function restoreTimelineState(dataUrl) {
+                const img = new Image();
+                img.onload = function() {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    ctx.drawImage(img, 0, 0);
+                    toggleTimelineButtons();
+                };
+                img.src = dataUrl;
+            }
+
+            function toggleTimelineButtons() {
+                undoBtn.disabled = historyStack.length <= 1;
+                redoBtn.disabled = redoStack.length === 0;
+            }
+
+            function getCanvasCoordinates(e) {
+                const rect = canvas.getBoundingClientRect();
+                const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+                const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+                return {
+                    x: (clientX - rect.left) * (canvas.width / rect.width),
+                    y: (clientY - rect.top) * (canvas.height / rect.height)
+                };
+            }
+
+            function startDrawing(e) {
+                isDrawing = true;
+                const coords = getCanvasCoordinates(e);
+                lastX = coords.x;
+                lastY = coords.y;
+                points = [coords];
+
+                executeAdvancedBrush(coords.x, coords.y, coords.x, coords.y);
+            }
+
+            function draw(e) {
+                if (!isDrawing) return;
+                if (e.cancelable) e.preventDefault();
+
+                const coords = getCanvasCoordinates(e);
+                points.push(coords);
+
+                if (points.length > 2) {
+                    const xc = (points[points.length - 2].x + points[points.length - 1].x) / 2;
+                    const yc = (points[points.length - 2].y + points[points.length - 1].y) / 2;
+                    
+                    executeAdvancedBrush(lastX, lastY, xc, yc, points[points.length - 2].x, points[points.length - 2].y);
+                    
+                    lastX = xc;
+                    lastY = yc;
+                } else {
+                    executeAdvancedBrush(lastX, lastY, coords.x, coords.y);
+                    lastX = coords.x;
+                    lastY = coords.y;
+                }
+            }
+
+            function stopDrawing() {
+                if (isDrawing) {
+                    isDrawing = false;
+                    points = [];
+                    saveState();
+                }
+            }
+
+            function executeAdvancedBrush(x1, y1, x2, y2, controlX, controlY) {
+                const type = brushStyle.value;
+                const size = parseInt(sizeSlider.value);
+                const opacity = parseInt(opacitySlider.value) / 100;
+                const baseColor = colorPicker.value;
+
+                ctx.lineWidth = size;
+                ctx.shadowBlur = 0;
+                ctx.globalCompositeOperation = 'source-over';
+                
+                let finalColor = convertHexToRGB(baseColor, opacity);
+
+                switch (type) {
+                    case 'smooth':
+                        ctx.strokeStyle = finalColor;
+                        renderCurvePath(x1, y1, x2, y2, controlX, controlY);
+                        break;
+
+                    case 'calligraphy':
+                        ctx.fillStyle = finalColor;
+                        const steps = 15;
+                        for (let i = 0; i <= steps; i++) {
+                            const t = i / steps;
+                            const currX = x1 + (x2 - x1) * t;
+                            const currY = y1 + (y2 - y1) * t;
+                            
+                            ctx.beginPath();
+                            ctx.moveTo(currX - size/2, currY + size/2);
+                            ctx.lineTo(currX + size/2, currY - size/2);
+                            ctx.lineTo(currX + size/2 + 2, currY - size/2 + 2);
+                            ctx.lineTo(currX - size/2 + 2, currY + size/2 + 2);
+                            ctx.fill();
+                        }
+                        break;
+
+                    case 'sketchy':
+                        ctx.strokeStyle = convertHexToRGB(baseColor, opacity * 0.7);
+                        ctx.lineWidth = Math.max(1, size * 0.2);
+                        
+                        renderCurvePath(x1, y1, x2, y2, controlX, controlY);
+                        renderCurvePath(x1 + 4, y1 - 2, x2 + 4, y2 - 2, controlX ? controlX + 4 : null, controlY ? controlY - 2 : null);
+                        renderCurvePath(x1 - 3, y1 + 3, x2 - 3, y2 + 3, controlX ? controlX - 3 : null, controlY ? controlY + 3 : null);
+                        break;
+
+                    case 'rainbow':
+                        rainbowHue = (rainbowHue + 3) % 360;
+                        ctx.strokeStyle = `hsla(${rainbowHue}, 90%, 55%, ${opacity})`;
+                        renderCurvePath(x1, y1, x2, y2, controlX, controlY);
+                        break;
+
+                    case 'neon':
+                        ctx.strokeStyle = finalColor;
+                        ctx.shadowBlur = size * 0.65;
+                        ctx.shadowColor = baseColor;
+                        renderCurvePath(x1, y1, x2, y2, controlX, controlY);
+                        break;
+
+                    case 'watercolor':
+                        ctx.strokeStyle = convertHexToRGB(baseColor, opacity * 0.08);
+                        ctx.shadowBlur = size * 0.3;
+                        ctx.shadowColor = baseColor;
+                        ctx.lineWidth = size * 2.5;
+                        renderCurvePath(x1, y1, x2, y2, controlX, controlY);
+                        break;
+
+                    case 'spray':
+                        const particleDensity = 15 + Math.min(size, 45);
+                        for (let i = 0; i < particleDensity; i++) {
+                            const angle = Math.random() * Math.PI * 2;
+                            const radius = Math.random() * (size * 1.5);
+                            const pX = x2 + Math.cos(angle) * radius;
+                            const pY = y2 + Math.sin(angle) * radius;
+                            ctx.fillStyle = convertHexToRGB(baseColor, opacity * 0.4);
+                            ctx.fillRect(pX, pY, 1.2, 1.2);
+                        }
+                        break;
+
+                    case 'velvet':
+                        ctx.globalCompositeOperation = 'multiply';
+                        ctx.strokeStyle = convertHexToRGB('#4a1515', opacity * 0.25);
+                        ctx.lineWidth = size * 1.2;
+                        renderCurvePath(x1 + (Math.random() * 2 - 1), y1, x2, y2, controlX, controlY);
+                        break;
+                }
+            }
+
+            function renderCurvePath(x1, y1, x2, y2, cx, cy) {
+                ctx.beginPath();
+                ctx.moveTo(x1, y1);
+                if (cx && cy) {
+                    ctx.quadraticCurveTo(cx, cy, x2, y2);
+                } else {
+                    ctx.lineTo(x2, y2);
+                }
+                ctx.stroke();
+            }
+
+            function convertHexToRGB(hex, alpha) {
+                const r = parseInt(hex.slice(1, 3), 16);
+                const g = parseInt(hex.slice(3, 5), 16);
+                const b = parseInt(hex.slice(5, 7), 16);
+                return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+            }
+
+            function updateUIControls() {
+                sizeVal.textContent = sizeSlider.value;
+                opacityVal.textContent = opacitySlider.value;
+
+                const mode = brushStyle.value;
+                if (mode === 'rainbow') {
+                    colorGroup.style.opacity = '0.3';
+                    colorPicker.disabled = true;
+                } else {
+                    colorGroup.style.opacity = '1';
+                    colorPicker.disabled = false;
+                }
+            }
+
+            function saveToGallery() {
+                const dataUrl = canvas.toDataURL('image/png');
+                let items = JSON.parse(localStorage.getItem('crimson_master_vault')) || [];
+                
+                items.unshift({ id: Date.now(), imgData: dataUrl });
+                localStorage.setItem('crimson_master_vault', JSON.stringify(items));
+                loadGallery();
+            }
+
+            function loadGallery() {
+                galleryGrid.innerHTML = '';
+                const items = JSON.parse(localStorage.getItem('crimson_master_vault')) || [];
+
+                if (items.length === 0) {
+                    galleryGrid.innerHTML = '<div class="empty-message">Your curated canvas collection vault is currently empty.</div>';
+                    return;
+                }
+
+                items.forEach(item => {
+                    const card = document.createElement('div');
+                    card.className = 'gallery-item';
+                    card.innerHTML = `
+                        <img src="${item.imgData}" alt="Portfolio Workspace Rendering">
+                        <div class="gallery-actions">
+                            <button class="dl-action" data-id="${item.id}">💾 Export</button>
+                            <button class="danger del-action" data-id="${item.id}">🗑️ Drop</button>
+                        </div>
+                    `;
+                    galleryGrid.appendChild(card);
+                });
+
+                document.querySelectorAll('.dl-action').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const targetId = this.getAttribute('data-id');
+                        const targetItem = items.find(x => x.id == targetId);
+                        if (targetItem) {
+                            const link = document.createElement('a');
+                            link.download = `crimson-studio-${targetId}.png`;
+                            link.href = targetItem.imgData;
+                            link.click();
+                        }
+                    });
+                });
+
+                document.querySelectorAll('.del-action').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const targetId = this.getAttribute('data-id');
+                        let activeItems = JSON.parse(localStorage.getItem('crimson_master_vault')) || [];
+                        activeItems = activeItems.filter(x => x.id != targetId);
+                        localStorage.setItem('crimson_master_vault', JSON.stringify(activeItems));
+                        loadGallery();
+                    });
+                });
+            }
+
+            canvas.addEventListener('mousedown', startDrawing);
+            canvas.addEventListener('touchstart', function(e) { startDrawing(e); }, { passive: false });
+
+            window.addEventListener('mousemove', draw);
+            window.addEventListener('touchmove', function(e) { draw(e); }, { passive: false });
+
+            window.addEventListener('mouseup', stopDrawing);
+            window.addEventListener('touchend', stopDrawing);
+
+            sizeSlider.addEventListener('input', updateUIControls);
+            opacitySlider.addEventListener('input', updateUIControls);
+            brushStyle.addEventListener('change', updateUIControls);
+
+            undoBtn.addEventListener('click', undo);
+            redoBtn.addEventListener('click', redo);
+            saveBtn.addEventListener('click', saveToGallery);
+            
+            clearBtn.addEventListener('click', function() {
+                if (confirm('Wipe drawing workspace? Your current active canvas layers will be completely discarded.')) {
+                    clearCanvas();
+                    saveState();
+                }
+            });
+
+            window.addEventListener('keydown', function(e) {
+                if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'z') {
+                    e.preventDefault();
+                    undo();
+                }
+                if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'y') {
+                    e.preventDefault();
+                    redo();
+                }
+            });
+
+            init();
+        })();
+    </script>
+</body>
+</html>
